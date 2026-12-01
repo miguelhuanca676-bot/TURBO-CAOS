@@ -87,6 +87,7 @@
 <!-- ===================== PORTADA ===================== -->
 <header id="inicio" class="portada">
   <div class="cielo" data-paralaje="0.15"></div>
+  <div class="sol" data-paralaje="0.2"></div>
   <div class="rayos-sol"></div>
   <svg class="montanas capa-lejos" data-paralaje="0.3" viewBox="0 0 1600 400" preserveAspectRatio="none" aria-hidden="true">
     <path d="M0 400 L0 250 L120 190 L210 230 L330 120 L420 180 L520 140 L640 210 L760 90 L860 170 L980 130 L1100 200 L1220 110 L1340 180 L1460 140 L1600 210 L1600 400Z" fill="#4b2a4a"/>
@@ -100,28 +101,47 @@
   </svg>
   <div class="banderines" aria-hidden="true"></div>
 
-  <div class="portada-contenido container-xl">
-    <div class="etiqueta-evento" data-aos="fade-down"><span class="punto-vivo"></span> Evaluación final · Game Development · Univalle</div>
-    <h1 class="visually-hidden">Turbo Caos: Gran Premio de Bolivia</h1>
-    <img src="img/logo.webp" alt="Turbo Caos · Gran Premio de Bolivia" class="logo-portada" data-aos="zoom-in" data-aos-delay="150">
-    <p class="frase-portada" data-aos="fade-up" data-aos-delay="300"><span id="escritura"></span><span class="cursor">|</span></p>
-    <div class="botones-portada" data-aos="fade-up" data-aos-delay="450">
-      <a href="#jugar" class="btn btn-turbo btn-lg"><i class="bi bi-play-circle-fill"></i> JUGAR GRATIS</a>
-      <a href="#garaje" class="btn btn-contorno btn-lg"><i class="bi bi-car-front-fill"></i> Ver el garaje</a>
+  <div class="container-xl portada-grid">
+    <div class="portada-texto">
+      <div class="etiqueta-evento" data-aos="fade-down"><span class="punto-vivo"></span> Evaluación final · Game Development · Univalle</div>
+      <h1 class="visually-hidden">Turbo Caos: Gran Premio de Bolivia</h1>
+      <img src="img/logo.webp" alt="Turbo Caos · Gran Premio de Bolivia" class="logo-portada" data-aos="zoom-in" data-aos-delay="100" width="1115" height="294">
+      <p class="frase-portada" data-aos="fade-up" data-aos-delay="200"><span id="escritura"></span><span class="cursor">|</span></p>
+      <div class="botones-portada" data-aos="fade-up" data-aos-delay="300">
+        <a href="#jugar" class="btn btn-turbo btn-lg"><i class="bi bi-play-circle-fill"></i> JUGAR GRATIS</a>
+        <a href="#garaje" class="btn btn-contorno btn-lg"><i class="bi bi-car-front-fill"></i> Ver el garaje</a>
+      </div>
+      <ul class="chips-portada" data-aos="fade-up" data-aos-delay="400">
+        <li><b>10</b> autos</li><li><b>10</b> pilotos</li><li><b>9</b> pistas</li><li><b>12</b> poderes</li>
+      </ul>
+    </div>
+
+    <div class="portada-escena" data-aos="fade-left" data-aos-delay="150">
+      <div class="escena" id="escena" style="--c:#8f1c3b">
+        <div class="escena-halo"></div>
+        <div class="escena-num" id="escenaNum">01</div>
+        <img src="img/pilotos/piloto_0.webp" alt="" class="escena-busto" id="escenaBusto" width="256" height="256">
+        <div class="escena-podio"></div>
+        <div class="lineas-velocidad"></div>
+        <img src="img/autos/auto_0.webp" alt="" class="escena-auto" id="escenaAuto" width="640" height="400">
+      </div>
+      <div class="escena-info" aria-live="polite">
+        <div class="escena-nombres">
+          <b id="escenaAutoNombre">La Diligencia</b>
+          <span><i class="bi bi-person-fill"></i> <span id="escenaPiloto">Sheriff Tornillo</span> · <i class="bi bi-geo-alt-fill"></i> <span id="escenaOrigen">Univalle</span></span>
+        </div>
+        <div class="escena-stats" id="escenaStats"></div>
+      </div>
     </div>
   </div>
 
-  <div class="carretera" aria-hidden="true">
-    <div class="carretera-lineas"></div>
-  </div>
-  <div class="desfile" aria-live="polite">
-    <div class="desfile-auto" id="desfileAuto">
-      <img src="img/autos/auto_0.webp" alt="La Diligencia" id="desfileImg" width="640" height="400">
-      <div class="desfile-nombre" id="desfileNombre">La Diligencia</div>
+  <div class="parrilla-salida">
+    <div class="container-xl">
+      <div class="parrilla-titulo"><span><i class="bi bi-flag-fill"></i> Parrilla de salida</span><small>Toca un corredor</small></div>
+      <div class="roster" id="roster" role="tablist" aria-label="Corredores"></div>
     </div>
   </div>
   <div class="aguayo-banda" aria-hidden="true"></div>
-  <a href="#cifras" class="flecha-bajar" aria-label="Bajar"><i class="bi bi-chevron-double-down"></i></a>
 </header>
 
 <!-- ===================== CIFRAS ===================== -->

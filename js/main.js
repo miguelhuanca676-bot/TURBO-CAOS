@@ -91,23 +91,6 @@
     })();
   })();
 
-  (function desfile() {
-    const caja = $("#desfileAuto"), img = $("#desfileImg"), nombre = $("#desfileNombre");
-    // precarga
-    TC.autos.forEach((a, i) => { const p = new Image(); p.src = "img/autos/auto_" + i + ".webp"; });
-    let i = 0;
-    if (reducido) return;
-    setInterval(() => {
-      if (document.hidden || window.scrollY > innerHeight) return;
-      caja.classList.remove("entra"); caja.classList.add("sale");
-      setTimeout(() => {
-        i = (i + 1) % TC.autos.length;
-        img.src = "img/autos/auto_" + i + ".webp"; img.alt = TC.autos[i].nombre;
-        nombre.textContent = TC.autos[i].nombre;
-        caja.classList.remove("sale"); void caja.offsetWidth; caja.classList.add("entra");
-      }, 700);
-    }, 3400);
-  })();
 
   (function paralaje() {
     if (reducido) return;
@@ -338,6 +321,57 @@
     }
   };
   Garaje.init();
+
+  /* =====================================================
+     PORTADA: escena destacada + parrilla con los 10 corredores
+     ===================================================== */
+  (function portada() {
+    const escena = $("#escena"), roster = $("#roster"), DUR = 4200;
+    TC.autos.forEach((a, i) => {
+      const p = TC.pilotos[a.piloto];
+      const b = document.createElement("button");
+      b.type = "button"; b.className = "corredor"; b.setAttribute("role", "tab");
+      b.style.setProperty("--c", p.color); b.style.setProperty("--t", DUR + "ms");
+      b.setAttribute("aria-label", `${a.nombre}, piloto ${p.nombre}`);
+      b.innerHTML = `<span class="c-num">${String(i + 1).padStart(2, "0")}</span>${a.nuevo ? '<span class="c-nuevo" title="Nuevo"></span>' : ""}
+        <img class="c-busto" src="img/pilotos/piloto_${a.piloto}.webp" alt="" width="256" height="256">
+        <img class="c-auto" src="img/autos/auto_${i}.webp" alt="" width="640" height="400"><span class="c-barra"></span>`;
+      b.addEventListener("click", () => { elegir(i, true); Sonido.efecto("turbo", 0.35); });
+      roster.appendChild(b);
+    });
+    let actual = -1, timer = 0, pausa = false;
+    function elegir(i, manual) {
+      if (i === actual) return;
+      actual = i;
+      const a = TC.autos[i], p = TC.pilotos[a.piloto];
+      escena.style.setProperty("--c", p.color);
+      $("#escenaAuto").src = `img/autos/auto_${i}.webp`; $("#escenaAuto").alt = a.nombre;
+      $("#escenaBusto").src = `img/pilotos/piloto_${a.piloto}.webp`; $("#escenaBusto").alt = p.nombre;
+      $("#escenaNum").textContent = String(i + 1).padStart(2, "0");
+      $("#escenaAutoNombre").textContent = a.nombre;
+      $("#escenaPiloto").textContent = p.nombre;
+      $("#escenaOrigen").textContent = p.origen;
+      $("#escenaStats").innerHTML = `<span><i class="bi bi-speedometer2"></i> ${Math.round(TC.velocidadBase * a.vel)} km/h</span><span><i class="bi bi-shield-fill"></i> ${a.integ}</span><span>${a.precio ? '<i class="bi bi-coin"></i> ' + miles(a.precio) : '<i class="bi bi-unlock-fill"></i> Gratis'}</span>`;
+      if (!reducido) { escena.classList.remove("cambio"); void escena.offsetWidth; escena.classList.add("cambio"); }
+      const botones = $$(".corredor", roster);
+      botones.forEach((b, k) => { b.classList.toggle("activo", k === i); b.setAttribute("aria-selected", k === i); });
+      // en pantallas chicas, centrar el corredor activo dentro de la parrilla (sin mover la página)
+      const b = botones[i];
+      if (roster.scrollWidth > roster.clientWidth) roster.scrollTo({ left: b.offsetLeft - roster.clientWidth / 2 + b.offsetWidth / 2, behavior: manual ? "smooth" : "auto" });
+      clearTimeout(timer);
+      if (!reducido) timer = setTimeout(siguiente, DUR);
+    }
+    function siguiente() {
+      if (pausa || document.hidden || window.scrollY > innerHeight) { timer = setTimeout(siguiente, 800); return; }
+      elegir((actual + 1) % TC.autos.length);
+    }
+    const parar = v => { pausa = v; roster.classList.toggle("pausa", v); };
+    roster.addEventListener("pointerenter", e => { if (e.pointerType === "mouse") parar(true); });
+    roster.addEventListener("pointerleave", () => parar(false));
+    escena.addEventListener("click", () => { Garaje.elegir(actual); $("#garaje").scrollIntoView({ behavior: "smooth" }); });
+    escena.style.cursor = "pointer"; escena.title = "Ver en el garaje";
+    elegir(0);
+  })();
 
   /* =====================================================
      PILOTOS
