@@ -1,0 +1,628 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Turbo Caos · Gran Premio de Bolivia</title>
+<meta name="description" content="Turbo Caos: carreras arcade con combate en 3D por los 9 departamentos de Bolivia. 10 autos, 10 pilotos, 54 niveles, 12 poderes y modo LAN. Hecho en Unity 6 por el equipo Death Squad (Univalle).">
+<meta name="theme-color" content="#1c0d22">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Turbo Caos · Gran Premio de Bolivia">
+<meta property="og:description" content="Carreras con combate por los 9 departamentos de Bolivia. ¡Juégalo gratis en el navegador!">
+<meta property="og:image" content="img/og-image.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/webp" href="img/iconos/icono_trofeo.webp">
+<link rel="preload" href="fonts/Rye-Regular.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="lib/bootstrap.min.css">
+<link rel="stylesheet" href="lib/bootstrap-icons/bootstrap-icons.min.css">
+<link rel="stylesheet" href="lib/aos.css">
+<link rel="stylesheet" href="css/estilos.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"VideoGame","name":"Turbo Caos: Gran Premio de Bolivia","genre":["Carreras","Combate vehicular","Arcade"],"gamePlatform":["Web browser (WebGL)","Windows"],"applicationCategory":"Game","operatingSystem":"Any","numberOfPlayers":"1-6","author":[{"@type":"Person","name":"Juan Miguel Huanca Uruña"},{"@type":"Person","name":"Axel Marcelo Canqui Ticona"}],"url":"https://play.unity.com/en/games/e0d5412c-2d5d-444c-9276-3d14bfd7b5a9/instalador","image":"img/og-image.jpg","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
+</script>
+</head>
+<body data-bs-spy="scroll" data-bs-target="#menu" data-bs-root-margin="0px 0px -55%" tabindex="0">
+
+<!-- ===================== PANTALLA DE CARGA ===================== -->
+<div id="carga" aria-hidden="true">
+  <img src="img/logo.webp" alt="" class="carga-logo">
+  <div class="semaforo">
+    <span></span><span></span><span></span>
+  </div>
+  <div class="carga-texto">Calentando motores...</div>
+</div>
+
+<!-- barra de progreso: un auto que recorre la pista -->
+<div id="progreso" aria-hidden="true"><div class="progreso-ruta"></div><img src="img/autos/auto_0.webp" alt="" class="progreso-auto"></div>
+
+<!-- ===================== MENÚ ===================== -->
+<nav id="menu" class="navbar navbar-expand-lg fixed-top">
+  <div class="container-xl">
+    <a class="navbar-brand" href="#inicio" aria-label="Turbo Caos, inicio"><img src="img/logo.webp" alt="Turbo Caos" height="38"></a>
+    <div class="d-flex align-items-center gap-2 order-lg-3">
+      <button id="btnSonido" class="btn-icono" type="button" aria-pressed="false" title="Música del juego"><i class="bi bi-volume-mute-fill"></i></button>
+      <a href="#jugar" class="btn btn-turbo btn-sm d-none d-sm-inline-flex"><i class="bi bi-play-fill"></i> JUGAR</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="offcanvas" data-bs-target="#menuMovil" aria-controls="menuMovil" aria-label="Abrir menú"><i class="bi bi-list"></i></button>
+    </div>
+    <div class="collapse navbar-collapse order-lg-2" id="menuPrincipal">
+      <ul class="navbar-nav mx-auto">
+        <li class="nav-item"><a class="nav-link" href="#jugar">Jugar</a></li>
+        <li class="nav-item"><a class="nav-link" href="#garaje">Garaje</a></li>
+        <li class="nav-item"><a class="nav-link" href="#pilotos">Pilotos</a></li>
+        <li class="nav-item"><a class="nav-link" href="#mapa">Bolivia</a></li>
+        <li class="nav-item"><a class="nav-link" href="#modos">Modos</a></li>
+        <li class="nav-item"><a class="nav-link" href="#poderes">Poderes</a></li>
+        <li class="nav-item"><a class="nav-link" href="#lan">LAN</a></li>
+        <li class="nav-item"><a class="nav-link" href="#motor">Shaders</a></li>
+        <li class="nav-item"><a class="nav-link" href="#equipo">Equipo</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<div class="offcanvas offcanvas-end" tabindex="-1" id="menuMovil" aria-labelledby="menuMovilTitulo">
+  <div class="offcanvas-header">
+    <img src="img/logo.webp" alt="" height="34" id="menuMovilTitulo">
+    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas" aria-label="Cerrar"></button>
+  </div>
+  <div class="offcanvas-body">
+    <nav class="menu-movil">
+      <a href="#jugar"><i class="bi bi-controller"></i> Jugar ahora</a>
+      <a href="#garaje"><i class="bi bi-car-front-fill"></i> Garaje</a>
+      <a href="#pilotos"><i class="bi bi-person-badge-fill"></i> Pilotos</a>
+      <a href="#mapa"><i class="bi bi-map-fill"></i> Mapa de Bolivia</a>
+      <a href="#modos"><i class="bi bi-flag-fill"></i> Modos y niveles</a>
+      <a href="#poderes"><i class="bi bi-lightning-charge-fill"></i> Poderes</a>
+      <a href="#lan"><i class="bi bi-diagram-3-fill"></i> LAN y campeonato</a>
+      <a href="#motor"><i class="bi bi-stars"></i> Shaders</a>
+      <a href="#controles"><i class="bi bi-keyboard-fill"></i> Controles</a>
+      <a href="#galeria"><i class="bi bi-images"></i> Galería</a>
+      <a href="#equipo"><i class="bi bi-people-fill"></i> Equipo</a>
+      <a href="#faq"><i class="bi bi-question-circle-fill"></i> Preguntas</a>
+    </nav>
+  </div>
+</div>
+
+<main>
+<!-- ===================== PORTADA ===================== -->
+<header id="inicio" class="portada">
+  <div class="cielo" data-paralaje="0.15"></div>
+  <div class="rayos-sol"></div>
+  <svg class="montanas capa-lejos" data-paralaje="0.3" viewBox="0 0 1600 400" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0 400 L0 250 L120 190 L210 230 L330 120 L420 180 L520 140 L640 210 L760 90 L860 170 L980 130 L1100 200 L1220 110 L1340 180 L1460 140 L1600 210 L1600 400Z" fill="#4b2a4a"/>
+  </svg>
+  <svg class="montanas capa-illimani" data-paralaje="0.5" viewBox="0 0 1600 420" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0 420 L0 330 L180 290 L360 300 L520 210 L600 240 L700 130 L760 165 L820 95 L880 150 L960 120 L1040 200 L1160 230 L1320 280 L1460 270 L1600 310 L1600 420Z" fill="#6b3a4f"/>
+    <path d="M700 130 L760 165 L820 95 L880 150 L960 120 L990 160 L950 150 L905 175 L860 150 L820 140 L790 180 L745 175 L715 160Z" fill="#f3cfc4" opacity=".8"/>
+  </svg>
+  <svg class="montanas capa-cerca" data-paralaje="0.8" viewBox="0 0 1600 300" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0 300 L0 200 L140 170 L300 190 L460 150 L620 185 L800 160 L980 190 L1160 150 L1340 180 L1480 160 L1600 175 L1600 300Z" fill="#8a4a3f"/>
+  </svg>
+  <div class="banderines" aria-hidden="true"></div>
+
+  <div class="portada-contenido container-xl">
+    <div class="etiqueta-evento" data-aos="fade-down"><span class="punto-vivo"></span> Evaluación final · Game Development · Univalle</div>
+    <h1 class="visually-hidden">Turbo Caos: Gran Premio de Bolivia</h1>
+    <img src="img/logo.webp" alt="Turbo Caos · Gran Premio de Bolivia" class="logo-portada" data-aos="zoom-in" data-aos-delay="150">
+    <p class="frase-portada" data-aos="fade-up" data-aos-delay="300"><span id="escritura"></span><span class="cursor">|</span></p>
+    <div class="botones-portada" data-aos="fade-up" data-aos-delay="450">
+      <a href="#jugar" class="btn btn-turbo btn-lg"><i class="bi bi-play-circle-fill"></i> JUGAR GRATIS</a>
+      <a href="#garaje" class="btn btn-contorno btn-lg"><i class="bi bi-car-front-fill"></i> Ver el garaje</a>
+    </div>
+  </div>
+
+  <div class="carretera" aria-hidden="true">
+    <div class="carretera-lineas"></div>
+  </div>
+  <div class="desfile" aria-live="polite">
+    <div class="desfile-auto" id="desfileAuto">
+      <img src="img/autos/auto_0.webp" alt="La Diligencia" id="desfileImg" width="640" height="400">
+      <div class="desfile-nombre" id="desfileNombre">La Diligencia</div>
+    </div>
+  </div>
+  <div class="aguayo-banda" aria-hidden="true"></div>
+  <a href="#cifras" class="flecha-bajar" aria-label="Bajar"><i class="bi bi-chevron-double-down"></i></a>
+</header>
+
+<!-- ===================== CIFRAS ===================== -->
+<section id="cifras" class="cifras">
+  <div class="container-xl">
+    <div class="row g-3 text-center">
+      <div class="col-6 col-md-4 col-lg-2" data-aos="fade-up"><div class="cifra"><img src="img/iconos/icono_estrella.webp" alt=""><b data-contar="9">0</b><span>departamentos</span></div></div>
+      <div class="col-6 col-md-4 col-lg-2" data-aos="fade-up" data-aos-delay="60"><div class="cifra"><img src="img/iconos/icono_trofeo.webp" alt=""><b data-contar="54">0</b><span>niveles</span></div></div>
+      <div class="col-6 col-md-4 col-lg-2" data-aos="fade-up" data-aos-delay="120"><div class="cifra"><img src="img/iconos/icono_velocidad.webp" alt=""><b data-contar="10">0</b><span>autos</span></div></div>
+      <div class="col-6 col-md-4 col-lg-2" data-aos="fade-up" data-aos-delay="180"><div class="cifra"><img src="img/iconos/icono_llave.webp" alt=""><b data-contar="10">0</b><span>pilotos</span></div></div>
+      <div class="col-6 col-md-4 col-lg-2" data-aos="fade-up" data-aos-delay="240"><div class="cifra"><img src="img/iconos/icono_caja.webp" alt=""><b data-contar="12">0</b><span>poderes</span></div></div>
+      <div class="col-6 col-md-4 col-lg-2" data-aos="fade-up" data-aos-delay="300"><div class="cifra"><img src="img/iconos/icono_red.webp" alt=""><b data-contar="6">0</b><span>jugadores en LAN</span></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== JUGAR ===================== -->
+<section id="jugar" class="seccion seccion-oscura">
+  <div class="container-xl">
+    <div class="titulo-seccion" data-aos="fade-up">
+      <span class="sobretitulo">Sin instalar nada</span>
+      <h2>¡Juega ahora!</h2>
+      <p>La versión web de Turbo Caos corre aquí mismo. Dale a <b>START</b>, espera a que cargue y ponlo en <b>pantalla completa</b>.</p>
+    </div>
+
+    <div class="row g-4 align-items-start">
+      <div class="col-lg-9" data-aos="zoom-in">
+        <div class="maquina">
+          <div class="maquina-barra">
+            <span class="luces"><i></i><i></i><i></i></span>
+            <span class="maquina-titulo"><i class="bi bi-broadcast"></i> play.unity.com · Turbo Caos</span>
+            <span class="maquina-estado" id="estadoJuego">EN ESPERA</span>
+          </div>
+          <div class="pantalla-juego" id="pantallaJuego">
+            <div class="pantalla-inicio" id="pantallaInicio">
+              <div class="pantalla-fondo"></div>
+              <img src="img/logo.webp" alt="" class="pantalla-logo">
+              <button type="button" class="btn-start" id="btnStart"><i class="bi bi-play-fill"></i> START</button>
+              <small class="pantalla-ayuda">El juego se carga desde Unity Play. La primera vez puede tardar un poco.</small>
+            </div>
+            <div class="pantalla-cargando d-none" id="pantallaCargando">
+              <div class="velocimetro-carga"><div class="aguja"></div></div>
+              <span>Cargando Turbo Caos...</span>
+            </div>
+            <button type="button" class="btn-salir-completa" id="btnSalirCompleta" aria-label="Salir de pantalla completa"><i class="bi bi-fullscreen-exit"></i></button>
+          </div>
+          <div class="maquina-controles">
+            <button type="button" class="btn btn-turbo" id="btnCompleta"><i class="bi bi-arrows-fullscreen"></i> Pantalla completa</button>
+            <button type="button" class="btn btn-contorno" id="btnRecargar" disabled><i class="bi bi-arrow-clockwise"></i> Reiniciar</button>
+            <button type="button" class="btn btn-contorno" id="btnDetener" disabled><i class="bi bi-stop-fill"></i> Detener</button>
+            <a class="btn btn-contorno ms-sm-auto" id="linkUnity" target="_blank" rel="noopener"><i class="bi bi-box-arrow-up-right"></i> Abrir en Unity Play</a>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-3">
+        <div class="tarjeta-lateral" data-aos="fade-left">
+          <h3><i class="bi bi-cpu-fill"></i> Tu navegador</h3>
+          <ul class="revision" id="revision">
+            <li data-r="webgl"><i class="bi bi-hourglass-split"></i> WebGL 2</li>
+            <li data-r="nav"><i class="bi bi-hourglass-split"></i> Navegador</li>
+            <li data-r="pantalla"><i class="bi bi-hourglass-split"></i> Pantalla</li>
+            <li data-r="mando"><i class="bi bi-hourglass-split"></i> Mando</li>
+          </ul>
+          <p class="nota" id="revisionNota"></p>
+        </div>
+        <div class="tarjeta-lateral mt-3" data-aos="fade-left" data-aos-delay="100">
+          <h3><i class="bi bi-keyboard-fill"></i> Lo básico</h3>
+          <ul class="teclas-rapidas">
+            <li><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> manejar</li>
+            <li><kbd>Shift</kbd> turbo</li>
+            <li><kbd>Espacio</kbd> derrapar</li>
+            <li><kbd>F</kbd> cañón · <kbd>E</kbd> poder</li>
+            <li><kbd>R</kbd> volver a la pista</li>
+            <li><kbd>Esc</kbd> pausa</li>
+          </ul>
+          <a href="#controles" class="enlace-mas">Todos los controles <i class="bi bi-arrow-right"></i></a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== GARAJE ===================== -->
+<section id="garaje" class="seccion seccion-garaje">
+  <div class="container-xl">
+    <div class="titulo-seccion" data-aos="fade-up">
+      <span class="sobretitulo">10 autos high poly</span>
+      <h2>El garaje</h2>
+      <p>Cada auto tiene su manejo, su piloto y <b>5 mejoras propias</b> que se ven en el auto. Usa las flechas o toca una miniatura.</p>
+    </div>
+
+    <div class="row g-4 align-items-center">
+      <div class="col-lg-7" data-aos="fade-right">
+        <div class="escenario-auto" id="escenarioAuto">
+          <div class="foco"></div>
+          <div class="plataforma"></div>
+          <img src="img/autos/auto_0.webp" alt="" id="garajeImg" class="garaje-img" width="640" height="400">
+          <button type="button" class="flecha-garaje izq" id="garajeAnt" aria-label="Auto anterior"><i class="bi bi-chevron-left"></i></button>
+          <button type="button" class="flecha-garaje der" id="garajeSig" aria-label="Auto siguiente"><i class="bi bi-chevron-right"></i></button>
+          <div class="garaje-contador"><span id="garajeNum">1</span> / 10</div>
+        </div>
+        <div class="miniaturas" id="miniaturas" role="tablist" aria-label="Elegir auto"></div>
+      </div>
+      <div class="col-lg-5" data-aos="fade-left">
+        <div class="ficha-auto">
+          <div class="d-flex align-items-start justify-content-between gap-2">
+            <div>
+              <h3 id="garajeNombre">La Diligencia</h3>
+              <div class="garaje-piloto" id="garajePiloto"></div>
+            </div>
+            <div class="precio" id="garajePrecio"></div>
+          </div>
+          <p class="garaje-desc" id="garajeDesc"></p>
+          <div class="estadisticas" id="garajeStats"></div>
+          <ul class="nav nav-pills pestañas mt-3" role="tablist">
+            <li class="nav-item" role="presentation"><button class="nav-link active" data-bs-toggle="pill" data-bs-target="#tabMejoras" type="button" role="tab">Mejoras</button></li>
+            <li class="nav-item" role="presentation"><button class="nav-link" data-bs-toggle="pill" data-bs-target="#tabComparar" type="button" role="tab">Comparar</button></li>
+          </ul>
+          <div class="tab-content pt-3">
+            <div class="tab-pane fade show active" id="tabMejoras" role="tabpanel"><ul class="lista-mejoras" id="garajeMejoras"></ul></div>
+            <div class="tab-pane fade" id="tabComparar" role="tabpanel">
+              <label class="form-label small" for="compararCon">Comparar con</label>
+              <select class="form-select form-select-sm selector" id="compararCon"></select>
+              <div class="radar-caja"><canvas id="radar" aria-label="Comparación de autos" role="img"></canvas></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== PILOTOS ===================== -->
+<section id="pilotos" class="seccion seccion-oscura">
+  <div class="container-xl">
+    <div class="titulo-seccion" data-aos="fade-up">
+      <span class="sobretitulo">Personajes de toda Bolivia</span>
+      <h2>Los pilotos</h2>
+      <p>10 pilotos sobre el esqueleto del Sheriff Tornillo, con sus mismas animaciones. Personaliza el traje, los detalles y el accesorio.</p>
+    </div>
+    <div class="row g-3" id="gridPilotos"></div>
+
+    <div class="personalizar mt-5" data-aos="fade-up">
+      <div class="row g-4 align-items-center">
+        <div class="col-md-5">
+          <h3><i class="bi bi-palette-fill"></i> Personaliza a tu piloto</h3>
+          <p>En el menú <b>PILOTO</b> eliges el color del traje, el de los detalles, un accesorio y la pintura del auto. Se ve en el menú, en la carrera y en la red LAN.</p>
+        </div>
+        <div class="col-md-7">
+          <div class="paleta" id="paleta" aria-label="Colores del juego"></div>
+          <div class="accesorios">
+            <span><i class="bi bi-sunglasses"></i> Lentes de sol</span>
+            <span><i class="bi bi-headphones"></i> Audífonos</span>
+            <span><i class="bi bi-wind"></i> Chalina de aguayo</span>
+            <span><i class="bi bi-award-fill"></i> Medalla de oro</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== MAPA ===================== -->
+<section id="mapa" class="seccion seccion-mapa">
+  <div class="container-xl">
+    <div class="titulo-seccion" data-aos="fade-up">
+      <span class="sobretitulo">Un mapa por departamento</span>
+      <h2>Gran Premio de Bolivia</h2>
+      <p>9 pistas de unos 2,5 km por vuelta, de La Paz a Pando. <b>Todas cruzan un río</b>: el agua salpica, deja estela y frena según lo hondo. Toca un departamento.</p>
+    </div>
+    <div class="row g-4 align-items-center">
+      <div class="col-lg-5" data-aos="fade-right">
+        <div class="mapa-bolivia" id="mapaBolivia" role="group" aria-label="Mapa de Bolivia">
+          <img src="img/deps/dep_sombra.png" alt="" class="capa-sombra">
+          <div id="capasDeps"></div>
+          <img src="img/deps/dep_contorno.png" alt="" class="capa-contorno">
+          <div class="mapa-tooltip" id="mapaTooltip"></div>
+        </div>
+        <div class="botones-deps" id="botonesDeps"></div>
+      </div>
+      <div class="col-lg-7" data-aos="fade-left">
+        <article class="ficha-mapa" id="fichaMapa">
+          <div class="ficha-mapa-img">
+            <img src="img/mapas/vista_lapaz.webp" alt="" id="mapaImg" width="640" height="360">
+            <div class="mapa-etapa" id="mapaEtapa">Etapa 1 de 9</div>
+            <div class="mapa-vistas" role="group" aria-label="Tipo de vista">
+              <button type="button" class="activo" data-vista="vista">Vista aérea</button>
+              <button type="button" data-vista="mini">Miniatura</button>
+            </div>
+          </div>
+          <div class="ficha-mapa-cuerpo">
+            <h3 id="mapaNombre">La Paz</h3>
+            <div class="mapa-lema" id="mapaLema"></div>
+            <p id="mapaDesc"></p>
+            <div class="chips">
+              <span><i class="bi bi-signpost-2-fill"></i> ~2,5 km por vuelta</span>
+              <span><i class="bi bi-water"></i> Vado con río</span>
+              <span><i class="bi bi-flag-fill"></i> 6 niveles</span>
+              <span id="mapaMusica"><i class="bi bi-music-note-beamed"></i> Andina</span>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== MODOS ===================== -->
+<section id="modos" class="seccion seccion-oscura">
+  <div class="container-xl">
+    <div class="titulo-seccion" data-aos="fade-up">
+      <span class="sobretitulo">6 niveles × 9 mapas = 54</span>
+      <h2>Modos y niveles</h2>
+      <p>Cada departamento tiene los mismos 6 desafíos, cada vez más difíciles. Gana la <b>Gran final</b> para abrir el siguiente.</p>
+    </div>
+    <div class="row g-3" id="gridNiveles"></div>
+
+    <div class="row g-4 mt-4 align-items-stretch">
+      <div class="col-lg-6" data-aos="fade-up">
+        <div class="caja-dificultad">
+          <h3><i class="bi bi-speedometer2"></i> Dificultad de la IA</h3>
+          <input type="range" class="form-range rango" min="0" max="3" step="1" value="1" id="rangoDificultad" aria-label="Dificultad">
+          <div class="marcas-dificultad"><span>Fácil</span><span>Normal</span><span>Difícil</span><span>Muy difícil</span></div>
+          <div class="dificultad-texto"><b id="difNombre">NORMAL</b><span id="difDesc"></span></div>
+          <div class="rivales-ia">
+            <div><b>Agresivo</b><span>Te busca para chocarte y disparar. La Diligencia, El Toro, Cybertruck y Hilux.</span></div>
+            <div><b>Tramposo</b><span>Suelta aceite y dinamita. Lagartija, Trufi Loco y Minibús.</span></div>
+            <div><b>Jefe</b><span>Más rápido y resistente. Acorazado, Rayo Andino y PumaKatari.</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-6" data-aos="fade-up" data-aos-delay="100">
+        <div class="caja-reglas">
+          <h3><i class="bi bi-journal-check"></i> Reglas de la carrera</h3>
+          <ul>
+            <li><img src="img/iconos/icono_moneda.webp" alt=""><span><b>Monedas:</b> 5 por cada moneda recogida, más el premio por puesto. Se guardan entre partidas.</span></li>
+            <li><img src="img/iconos/icono_llave.webp" alt=""><span><b>Integridad:</b> baja con disparos, explosiones y choques. A cero, el auto explota y reaparece gastando una reparación.</span></li>
+            <li><img src="img/iconos/icono_barril.webp" alt=""><span><b>Peligros:</b> barriles TNT, rodadoras y los ríos de los vados.</span></li>
+            <li><img src="img/iconos/medalla_oro.webp" alt=""><span><b>Medallas:</b> bronce, plata y oro en Contra el reloj.</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== PODERES ===================== -->
+<section id="poderes" class="seccion seccion-poderes">
+  <div class="container-xl">
+    <div class="titulo-seccion" data-aos="fade-up">
+      <span class="sobretitulo">Cajas con ?</span>
+      <h2>12 poderes</h2>
+      <p>Adelante te tocan objetos para defenderte; atrás, los fuertes para alcanzar. Prueba tu suerte con la caja.</p>
+    </div>
+    <div class="row g-4 align-items-start mb-4">
+      <div class="col-md-5 col-lg-4" data-aos="zoom-in">
+        <div class="caja-sorpresa">
+          <div class="ruleta" id="ruleta"><img src="img/iconos/icono_caja.webp" alt="Caja de objetos" id="ruletaImg"></div>
+          <div class="ruleta-nombre" id="ruletaNombre">¿Qué te tocará?</div>
+          <button type="button" class="btn btn-turbo" id="btnRuleta"><i class="bi bi-question-square-fill"></i> Abrir caja</button>
+        </div>
+      </div>
+      <div class="col-md-7 col-lg-8">
+        <div class="filtros" role="group" aria-label="Filtrar poderes">
+          <button type="button" class="activo" data-filtro="todos">Todos</button>
+          <button type="button" data-filtro="ataque">Ataque</button>
+          <button type="button" data-filtro="trampa">Trampa</button>
+          <button type="button" data-filtro="defensa">Defensa</button>
+          <button type="button" data-filtro="velocidad">Velocidad</button>
+        </div>
+        <div class="row g-3" id="gridPoderes"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== LAN ===================== -->
+<section id="lan" class="seccion seccion-oscura">
+  <div class="container-xl">
+    <div class="titulo-seccion" data-aos="fade-up">
+      <span class="sobretitulo">Hasta 6 jugadores · versión PC</span>
+      <h2>Red LAN y campeonato</h2>
+      <p>Una PC crea la partida y las demás se unen con <b>Buscar</b> o con la IP. Los lugares libres los ocupan rivales con IA.</p>
+    </div>
+    <div class="row g-4">
+      <div class="col-lg-6" data-aos="fade-right">
+        <div class="caja-lan">
+          <h3><i class="bi bi-trophy-fill"></i> Campeonato de 9 carreras</h3>
+          <p>De La Paz a Pando. Puntos por puesto en cada carrera y fiesta en el podio al final: pilotos festejando, confeti tricolor, fuegos artificiales y morenada.</p>
+          <div class="grafico-caja"><canvas id="graficoPuntos" role="img" aria-label="Puntos por puesto"></canvas></div>
+          <div class="ruta-campeonato" id="rutaCampeonato"></div>
+        </div>
+      </div>
+      <div class="col-lg-6" data-aos="fade-left">
+        <div class="caja-lan">
+          <h3><i class="bi bi-coin"></i> Calculadora del pozo</h3>
+          <p>El anfitrión elige la apuesta. El pozo (apuesta × jugadores) se reparte entre los jugadores del podio: 50 %, 30 % y 20 %. La IA no cobra.</p>
+          <div class="row g-3">
+            <div class="col-sm-6">
+              <label class="form-label" for="pozoJugadores">Jugadores: <b id="pozoJugadoresTxt">4</b></label>
+              <input type="range" class="form-range rango" id="pozoJugadores" min="2" max="6" value="4">
+            </div>
+            <div class="col-sm-6">
+              <label class="form-label" for="pozoApuesta">Apuesta</label>
+              <select class="form-select selector" id="pozoApuesta">
+                <option value="0">0 monedas</option><option value="100">100 monedas</option><option value="250" selected>250 monedas</option><option value="500">500 monedas</option><option value="1000">1000 monedas</option>
+              </select>
+            </div>
+          </div>
+          <div class="pozo-total"><img src="img/iconos/icono_moneda.webp" alt=""> Pozo: <b id="pozoTotal">1000</b></div>
+          <div class="podio" id="podio">
+            <div class="escalon plata"><img src="img/iconos/medalla_plata.webp" alt="2.º"><b id="pozo2">300</b><span>2.º · 30 %</span></div>
+            <div class="escalon oro"><img src="img/iconos/medalla_oro.webp" alt="1.º"><b id="pozo1">500</b><span>1.º · 50 %</span></div>
+            <div class="escalon bronce"><img src="img/iconos/medalla_bronce.webp" alt="3.º"><b id="pozo3">200</b><span>3.º · 20 %</span></div>
+          </div>
+          <p class="nota">Si ningún jugador sube al podio, se devuelven las apuestas. Nadie puede entrar sin las monedas.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== SHADERS ===================== -->
+<section id="motor" class="seccion seccion-motor">
+  <canvas id="aguaDemo" class="agua-demo" aria-hidden="true"></canvas>
+  <div class="container-xl position-relative">
+    <div class="titulo-seccion" data-aos="fade-up">
+      <span class="sobretitulo">Versión 4 · HLSL para URP</span>
+      <h2>Detrás del motor</h2>
+      <p>7 shaders propios, comentados en español, más post-proceso. El agua de fondo es una versión web simplificada del estilo de <b>TC_Agua</b>, corriendo en tu navegador.</p>
+    </div>
+    <div class="row g-3" id="gridShaders"></div>
+    <div class="row g-3 mt-3 text-center datos-tecnicos" data-aos="fade-up">
+      <div class="col-6 col-md-3"><div class="dato"><b>Unity 6</b><span>6000.6 · URP Universal 3D</span></div></div>
+      <div class="col-6 col-md-3"><div class="dato"><b data-contar="58">0</b><span>scripts C#</span></div></div>
+      <div class="col-6 col-md-3"><div class="dato"><b data-contar="12291" data-miles="1">0</b><span>líneas de código</span></div></div>
+      <div class="col-6 col-md-3"><div class="dato"><b data-contar="32">0</b><span>sonidos y músicas</span></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== CONTROLES ===================== -->
+<section id="controles" class="seccion seccion-oscura">
+  <div class="container-xl">
+    <div class="titulo-seccion" data-aos="fade-up">
+      <span class="sobretitulo">Teclado o mando</span>
+      <h2>Controles</h2>
+      <p>Pasa el mouse por una tecla o presiónala en tu teclado para ver qué hace.</p>
+    </div>
+    <ul class="nav nav-pills pestañas justify-content-center mb-4" role="tablist">
+      <li class="nav-item" role="presentation"><button class="nav-link active" data-bs-toggle="pill" data-bs-target="#tabTeclado" type="button" role="tab"><i class="bi bi-keyboard"></i> Teclado</button></li>
+      <li class="nav-item" role="presentation"><button class="nav-link" data-bs-toggle="pill" data-bs-target="#tabMando" type="button" role="tab"><i class="bi bi-controller"></i> Mando</button></li>
+    </ul>
+    <div class="tab-content">
+      <div class="tab-pane fade show active" id="tabTeclado" role="tabpanel">
+        <div class="teclado-caja" data-aos="fade-up">
+          <div class="teclado" id="teclado"></div>
+          <div class="teclado-info" id="tecladoInfo"><i class="bi bi-hand-index-thumb"></i> Elige una tecla iluminada</div>
+        </div>
+      </div>
+      <div class="tab-pane fade" id="tabMando" role="tabpanel">
+        <div class="row g-3 justify-content-center">
+          <div class="col-md-10 col-lg-8">
+            <div class="lista-mando">
+              <div><span class="boton-mando">RT / LT</span> acelerar / frenar</div>
+              <div><span class="boton-mando">Palanca izq.</span> girar</div>
+              <div><span class="boton-mando verde">A</span> turbo</div>
+              <div><span class="boton-mando rojo">B / RB</span> derrapar</div>
+              <div><span class="boton-mando azul">X</span> cañón</div>
+              <div><span class="boton-mando amarillo">Y</span> usar poder</div>
+              <div><span class="boton-mando">LB</span> mirar atrás</div>
+              <div><span class="boton-mando">Select</span> volver a la pista</div>
+              <div><span class="boton-mando">Start</span> pausa</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== GALERÍA ===================== -->
+<section id="galeria" class="seccion">
+  <div class="container-xl">
+    <div class="titulo-seccion" data-aos="fade-up">
+      <span class="sobretitulo">Renders del proyecto</span>
+      <h2>Galería</h2>
+      <p>Autos, pilotos, mapas y poderes tal como salen de los archivos del juego. Toca una imagen para verla en grande.</p>
+    </div>
+    <div class="galeria" id="gridGaleria"></div>
+  </div>
+</section>
+
+<!-- ===================== EQUIPO ===================== -->
+<section id="equipo" class="seccion seccion-oscura">
+  <div class="container-xl">
+    <div class="titulo-seccion" data-aos="fade-up">
+      <span class="sobretitulo">Game Development · Univalle</span>
+      <h2>Equipo Death Squad</h2>
+    </div>
+    <div class="row g-4 justify-content-center">
+      <div class="col-sm-6 col-lg-4" data-aos="flip-left">
+        <div class="tarjeta-equipo">
+          <div class="avatar">JM</div>
+          <h3>Juan Miguel Huanca Uruña</h3>
+          <span>Desarrollo del juego</span>
+        </div>
+      </div>
+      <div class="col-sm-6 col-lg-4" data-aos="flip-left" data-aos-delay="120">
+        <div class="tarjeta-equipo">
+          <div class="avatar">AC</div>
+          <h3>Axel Marcelo Canqui Ticona</h3>
+          <span>Desarrollo del juego</span>
+        </div>
+      </div>
+    </div>
+    <div class="linea-tiempo mt-5" data-aos="fade-up">
+      <div class="hito"><b>Versión 1</b><span>Carreras en el desierto del oeste con el Sheriff Tornillo y los Hermanos Óxido.</span></div>
+      <div class="hito"><b>Versión 2</b><span>Gran Premio de Bolivia: 9 mapas, 54 niveles, 6 autos y red LAN.</span></div>
+      <div class="hito"><b>Versión 3</b><span>7 pilotos, personalización, campeonato con apuestas y 8 poderes nuevos.</span></div>
+      <div class="hito actual"><b>Versión 4</b><span>Shaders propios, pistas más largas con ríos, 10 autos, 10 pilotos y 4 dificultades.</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== FAQ ===================== -->
+<section id="faq" class="seccion">
+  <div class="container-xl">
+    <div class="titulo-seccion" data-aos="fade-up">
+      <span class="sobretitulo">Antes de arrancar</span>
+      <h2>Preguntas frecuentes</h2>
+    </div>
+    <div class="row justify-content-center">
+      <div class="col-lg-9">
+        <div class="accordion acordeon" id="acordeonFaq" data-aos="fade-up">
+          <div class="accordion-item"><h3 class="accordion-header"><button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#f1">¿Tengo que instalar algo?</button></h3>
+            <div id="f1" class="accordion-collapse collapse show" data-bs-parent="#acordeonFaq"><div class="accordion-body">No. La versión web corre en el navegador desde Unity Play. Funciona mejor en Chrome, Edge o Firefox de computadora.</div></div></div>
+          <div class="accordion-item"><h3 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#f2">¿Cómo lo pongo en pantalla completa?</button></h3>
+            <div id="f2" class="accordion-collapse collapse" data-bs-parent="#acordeonFaq"><div class="accordion-body">Usa el botón <b>Pantalla completa</b> debajo del juego. Para salir, presiona <kbd>Esc</kbd> dos veces (la primera la usa el juego para la pausa) o el botón de la esquina.</div></div></div>
+          <div class="accordion-item"><h3 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#f3">¿Por qué no aparece el botón Red LAN en la web?</button></h3>
+            <div id="f3" class="accordion-collapse collapse" data-bs-parent="#acordeonFaq"><div class="accordion-body">El navegador no permite abrir conexiones de red local, así que en la versión web se juega contra la IA. La LAN funciona en la versión de Windows (UDP 47777 y 47778).</div></div></div>
+          <div class="accordion-item"><h3 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#f4">¿Se guarda mi progreso?</button></h3>
+            <div id="f4" class="accordion-collapse collapse" data-bs-parent="#acordeonFaq"><div class="accordion-body">Sí: monedas, autos comprados, mejoras, niveles abiertos y récords se guardan en tu navegador. Si borras los datos del sitio, empiezas de cero.</div></div></div>
+          <div class="accordion-item"><h3 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#f5">¿Se puede jugar en el celular?</button></h3>
+            <div id="f5" class="accordion-collapse collapse" data-bs-parent="#acordeonFaq"><div class="accordion-body">El juego se maneja con teclado o mando, así que está pensado para computadora. En el celular puedes ver toda esta página, pero para jugar usa una PC.</div></div></div>
+          <div class="accordion-item"><h3 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#f6">Va lento, ¿qué hago?</button></h3>
+            <div id="f6" class="accordion-collapse collapse" data-bs-parent="#acordeonFaq"><div class="accordion-body">En <b>Opciones</b> apaga las sombras y cierra otras pestañas. Si la primera carga tarda, espera: se descarga una sola vez y luego queda en caché.</div></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== LLAMADO FINAL ===================== -->
+<section class="llamado">
+  <div class="container-xl text-center" data-aos="zoom-in">
+    <h2>¿Listo para el Gran Premio?</h2>
+    <p>9 departamentos, 10 autos y un solo campeón.</p>
+    <a href="#jugar" class="btn btn-turbo btn-lg" id="btnFinal"><i class="bi bi-flag-fill"></i> ¡ARRANCAR!</a>
+  </div>
+</section>
+</main>
+
+<footer class="pie">
+  <div class="aguayo-banda delgada" aria-hidden="true"></div>
+  <div class="container-xl">
+    <div class="row g-4 align-items-center">
+      <div class="col-md-4 text-center text-md-start"><img src="img/logo.webp" alt="Turbo Caos" height="56"></div>
+      <div class="col-md-4 text-center">
+        <p class="mb-1"><b>Equipo Death Squad</b></p>
+        <p class="mb-0 small">Juan Miguel Huanca Uruña · Axel Marcelo Canqui Ticona<br>Game Development · Evaluación final B · Univalle</p>
+      </div>
+      <div class="col-md-4 text-center text-md-end small">
+        <a href="#" id="linkUnityPie" target="_blank" rel="noopener"><i class="bi bi-controller"></i> Unity Play</a><br>
+        Fuentes Rye y Sniglet (SIL OFL)<br>
+        Hecho con Unity 6 · URP
+      </div>
+    </div>
+    <p class="text-center small mt-4 mb-0 opacity-75">© 2026 Death Squad · Proyecto académico</p>
+  </div>
+</footer>
+
+<button type="button" id="btnArriba" aria-label="Volver arriba"><i class="bi bi-rocket-takeoff-fill"></i></button>
+
+<!-- visor de la galería -->
+<div class="modal fade" id="visor" tabindex="-1" aria-label="Imagen ampliada" aria-hidden="true">
+  <div class="modal-dialog modal-xl modal-dialog-centered">
+    <div class="modal-content visor-contenido">
+      <button type="button" class="btn-close btn-close-white visor-cerrar" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+      <img src="" alt="" id="visorImg">
+      <div class="visor-pie"><button type="button" id="visorAnt" aria-label="Anterior"><i class="bi bi-chevron-left"></i></button><span id="visorTxt"></span><button type="button" id="visorSig" aria-label="Siguiente"><i class="bi bi-chevron-right"></i></button></div>
+    </div>
+  </div>
+</div>
+
+<script src="lib/bootstrap.bundle.min.js"></script>
+<script src="lib/aos.js"></script>
+<script src="lib/chart.umd.min.js"></script>
+<script src="lib/confetti.browser.js"></script>
+<script src="js/datos.js"></script>
+<script src="js/mapa-hit.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
